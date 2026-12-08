@@ -878,26 +878,95 @@
     startGroup.appendChild(startText);
     edgesLayer.appendChild(startGroup);
 
-    // Row 1 Left: 5 Channels
-    addEdge(edgesLayer, 'q0', 'q_S', 'S');
-    addEdge(edgesLayer, 'q0', 'q_F', 'F');
-    addEdge(edgesLayer, 'q0', 'q_T', 'T');
-    addEdge(edgesLayer, 'q0', 'q_W', 'W');
-    addEdge(edgesLayer, 'q0', 'q_L', 'L');
-    addEdge(edgesLayer, 'q_S', 'q_ch', 'H');
-    addEdge(edgesLayer, 'q_F', 'q_ch', 'B');
-    addEdge(edgesLayer, 'q_T', 'q_ch', 'K');
-    addEdge(edgesLayer, 'q_W', 'q_ch', 'K');
-    addEdge(edgesLayer, 'q_L', 'q_ch', 'Z');
-    addEdge(edgesLayer, 'q_ch', 'q_y1', '-', { labelDy: -13 });
+    // Row 1 Left: 5 Channels (Orthogonal fan-out at x=152, fan-in at x=362)
+    addEdge(edgesLayer, 'q0', 'q_S', 'S', {
+      customPath: 'M 109 132 L 144 132 Q 152 132 152 124 L 152 58 Q 152 50 160 50 L 237 50',
+      labelX: 196,
+      labelY: 50
+    });
+    addEdge(edgesLayer, 'q0', 'q_F', 'F', {
+      customPath: 'M 109 132 L 144 132 Q 152 132 152 124 L 152 99 Q 152 91 160 91 L 237 91',
+      labelX: 196,
+      labelY: 91
+    });
+    addEdge(edgesLayer, 'q0', 'q_T', 'T', {
+      customPath: 'M 109 132 L 237 132',
+      labelX: 196,
+      labelY: 132
+    });
+    addEdge(edgesLayer, 'q0', 'q_W', 'W', {
+      customPath: 'M 109 132 L 144 132 Q 152 132 152 140 L 152 165 Q 152 173 160 173 L 237 173',
+      labelX: 196,
+      labelY: 173
+    });
+    addEdge(edgesLayer, 'q0', 'q_L', 'L', {
+      customPath: 'M 109 132 L 144 132 Q 152 132 152 140 L 152 206 Q 152 214 160 214 L 237 214',
+      labelX: 196,
+      labelY: 214
+    });
 
-    // Row 1 Right: Year Leap-Year Classification
-    addEdge(edgesLayer, 'q_y1', 'q_y_even', '0,2,4,6,8', { labelT: 0.46 });
-    addEdge(edgesLayer, 'q_y1', 'q_y_odd', '1,3,5,7,9', { labelT: 0.46 });
-    addEdge(edgesLayer, 'q_y_even', 'q_m1_L', '0,4,8', { labelDy: -13 });
-    addEdge(edgesLayer, 'q_y_odd', 'q_m1_L', '2,6', { labelT: 0.34 });
-    addEdge(edgesLayer, 'q_y_even', 'q_m1_N', '1,2,3,5,6,7,9', { labelT: 0.32 });
-    addEdge(edgesLayer, 'q_y_odd', 'q_m1_N', '0,1,3,4,5,7,8,9', { labelDy: 14 });
+    addEdge(edgesLayer, 'q_S', 'q_ch', 'H', {
+      customPath: 'M 273 50 L 354 50 Q 362 50 362 58 L 362 124 Q 362 132 370 132 L 405 132',
+      labelX: 316,
+      labelY: 50
+    });
+    addEdge(edgesLayer, 'q_F', 'q_ch', 'B', {
+      customPath: 'M 273 91 L 354 91 Q 362 91 362 99 L 362 124 Q 362 132 370 132 L 405 132',
+      labelX: 316,
+      labelY: 91
+    });
+    addEdge(edgesLayer, 'q_T', 'q_ch', 'K', {
+      customPath: 'M 273 132 L 405 132',
+      labelX: 316,
+      labelY: 132
+    });
+    addEdge(edgesLayer, 'q_W', 'q_ch', 'K', {
+      customPath: 'M 273 173 L 354 173 Q 362 173 362 165 L 362 140 Q 362 132 370 132 L 405 132',
+      labelX: 316,
+      labelY: 173
+    });
+    addEdge(edgesLayer, 'q_L', 'q_ch', 'Z', {
+      customPath: 'M 273 214 L 354 214 Q 362 214 362 206 L 362 140 Q 362 132 370 132 L 405 132',
+      labelX: 316,
+      labelY: 214
+    });
+    addEdge(edgesLayer, 'q_ch', 'q_y1', '-', {
+      customPath: 'M 441 132 L 537 132',
+      labelX: 489,
+      labelY: 132
+    });
+
+    // Row 1 Right: Year Leap-Year Classification (Orthogonal split & 4 clean shelves)
+    addEdge(edgesLayer, 'q_y1', 'q_y_even', '0,2,4,6,8', {
+      customPath: 'M 573 132 L 594 132 Q 602 132 602 124 L 602 90 Q 602 82 610 82 L 711 82',
+      labelX: 656,
+      labelY: 82
+    });
+    addEdge(edgesLayer, 'q_y1', 'q_y_odd', '1,3,5,7,9', {
+      customPath: 'M 573 132 L 594 132 Q 602 132 602 140 L 602 176 Q 602 184 610 184 L 713 184',
+      labelX: 656,
+      labelY: 184
+    });
+    addEdge(edgesLayer, 'q_y_even', 'q_m1_L', '0,4,8', {
+      customPath: 'M 783 76 L 978 76',
+      labelX: 874,
+      labelY: 76
+    });
+    addEdge(edgesLayer, 'q_y_even', 'q_m1_N', '1,2,3,5,6,7,9', {
+      customPath: 'M 783 91 L 800 91 Q 808 91 808 99 L 808 108 Q 808 116 816 116 L 930 116 Q 938 116 938 124 L 938 168 Q 938 176 946 176 L 978 176',
+      labelX: 862,
+      labelY: 116
+    });
+    addEdge(edgesLayer, 'q_y_odd', 'q_m1_L', '2,6', {
+      customPath: 'M 781 177 L 800 177 Q 808 177 808 169 L 808 160 Q 808 152 816 152 L 908 152 Q 916 152 916 144 L 916 98 Q 916 90 924 90 L 978 90',
+      labelX: 862,
+      labelY: 152
+    });
+    addEdge(edgesLayer, 'q_y_odd', 'q_m1_N', '0,1,3,4,5,7,8,9', {
+      customPath: 'M 781 190 L 978 190',
+      labelX: 874,
+      labelY: 190
+    });
 
     // Wrap rails from Row 1 (q_m1_L, q_m1_N) -> Row 2 Col 1 (q_m0_L, q_m0_N, q_m1x)
     addEdge(edgesLayer, 'q_m1_L', 'q_m0_L', '0 (Leap 01–09)', {
@@ -1030,12 +1099,32 @@
       labelY: 592
     });
 
-    // Row 2 Col 3 -> Col 4 (Day 2nd Digit -> Sep2)
-    addEdge(edgesLayer, 'q_d0', 'q_sep2', '1–9', { labelT: 0.48 });
-    addEdge(edgesLayer, 'q_d12', 'q_sep2', '0–9', { labelT: 0.40 });
-    addEdge(edgesLayer, 'q_d28', 'q_sep2', '0–8 (9→dead)', { labelT: 0.48 });
-    addEdge(edgesLayer, 'q_d30', 'q_sep2', '0', { labelT: 0.40 });
-    addEdge(edgesLayer, 'q_d31', 'q_sep2', '0–1', { labelT: 0.48 });
+    // Row 2 Col 3 -> Col 4 (Orthogonal fan-in bus at x=948 -> q_sep2)
+    addEdge(edgesLayer, 'q_d0', 'q_sep2', '1–9', {
+      customPath: 'M 785 348 L 940 348 Q 948 348 948 356 L 948 448 Q 948 456 956 456 L 988 456',
+      labelX: 876,
+      labelY: 348
+    });
+    addEdge(edgesLayer, 'q_d12', 'q_sep2', '0–9', {
+      customPath: 'M 785 400 L 940 400 Q 948 400 948 408 L 948 448 Q 948 456 956 456 L 988 456',
+      labelX: 876,
+      labelY: 400
+    });
+    addEdge(edgesLayer, 'q_d28', 'q_sep2', '0–8 (9→dead)', {
+      customPath: 'M 785 456 L 988 456',
+      labelX: 876,
+      labelY: 456
+    });
+    addEdge(edgesLayer, 'q_d30', 'q_sep2', '0', {
+      customPath: 'M 785 522 L 940 522 Q 948 522 948 514 L 948 464 Q 948 456 956 456 L 988 456',
+      labelX: 876,
+      labelY: 522
+    });
+    addEdge(edgesLayer, 'q_d31', 'q_sep2', '0–1', {
+      customPath: 'M 785 592 L 940 592 Q 948 592 948 584 L 948 464 Q 948 456 956 456 L 988 456',
+      labelX: 876,
+      labelY: 592
+    });
 
     // Wrap rail: q_sep2 -> q_c1
     addEdge(edgesLayer, 'q_sep2', 'q_c1', '-', {
@@ -1044,25 +1133,80 @@
       labelY: 630
     });
 
-    // Row 3: Category + Sequence ladder + Accept
-    addEdge(edgesLayer, 'q_c1', 'q_c2', '0', { labelDy: -13 });
-    addEdge(edgesLayer, 'q_c2', 'q_sep3', '1–5', { labelDy: -13 });
-    addEdge(edgesLayer, 'q_sep3', 'q_s1', '-', { labelDy: -13 });
+    // Row 3: Category + Sequence ladder + Accept (Unified orthogonal schematic)
+    addEdge(edgesLayer, 'q_c1', 'q_c2', '0', {
+      customPath: 'M 109 716 L 193 716',
+      labelX: 151,
+      labelY: 716
+    });
+    addEdge(edgesLayer, 'q_c2', 'q_sep3', '1–5', {
+      customPath: 'M 229 716 L 300 716',
+      labelX: 265,
+      labelY: 716
+    });
+    addEdge(edgesLayer, 'q_sep3', 'q_s1', '-', {
+      customPath: 'M 366 716 L 449 716',
+      labelX: 407,
+      labelY: 716
+    });
 
-    addEdge(edgesLayer, 'q_s1', 'q_s2n', '1–9');
-    addEdge(edgesLayer, 'q_s1', 'q_s1z', '0');
+    // Sequence split bus at x=514
+    addEdge(edgesLayer, 'q_s1', 'q_s2n', '1–9', {
+      customPath: 'M 485 716 L 506 716 Q 514 716 514 708 L 514 692 Q 514 684 522 684 L 585 684',
+      labelX: 550,
+      labelY: 684
+    });
+    addEdge(edgesLayer, 'q_s1', 'q_s1z', '0', {
+      customPath: 'M 485 716 L 506 716 Q 514 716 514 724 L 514 742 Q 514 750 522 750 L 585 750',
+      labelX: 550,
+      labelY: 750
+    });
 
-    addEdge(edgesLayer, 'q_s2n', 'q_s3n', '0–9', { labelDy: -13 });
-    addEdge(edgesLayer, 'q_s3n', 'q_s4n', '0–9', { labelDy: -13 });
+    addEdge(edgesLayer, 'q_s2n', 'q_s3n', '0–9', {
+      customPath: 'M 621 684 L 727 684',
+      labelX: 675,
+      labelY: 684
+    });
+    addEdge(edgesLayer, 'q_s3n', 'q_s4n', '0–9', {
+      customPath: 'M 763 684 L 869 684',
+      labelX: 817,
+      labelY: 684
+    });
 
-    addEdge(edgesLayer, 'q_s1z', 'q_s2z', '0', { labelDy: 13 });
-    addEdge(edgesLayer, 'q_s2z', 'q_s3z', '0', { labelDy: 13 });
+    addEdge(edgesLayer, 'q_s1z', 'q_s2z', '0', {
+      customPath: 'M 621 750 L 727 750',
+      labelX: 675,
+      labelY: 750
+    });
+    addEdge(edgesLayer, 'q_s2z', 'q_s3z', '0', {
+      customPath: 'M 763 750 L 869 750',
+      labelX: 817,
+      labelY: 750
+    });
 
-    addEdge(edgesLayer, 'q_s1z', 'q_s3n', '1–9');
-    addEdge(edgesLayer, 'q_s2z', 'q_s4n', '1–9');
+    // Clean orthogonal step-ups from zero track -> non-zero track
+    addEdge(edgesLayer, 'q_s1z', 'q_s3n', '1–9', {
+      customPath: 'M 604 733 L 604 724 Q 604 716 612 716 L 732 716 Q 740 716 740 708 L 740 701',
+      labelX: 672,
+      labelY: 716
+    });
+    addEdge(edgesLayer, 'q_s2z', 'q_s4n', '1–9', {
+      customPath: 'M 752 734 L 752 724 Q 752 716 760 716 L 880 716 Q 888 716 888 708 L 888 703',
+      labelX: 820,
+      labelY: 716
+    });
 
-    addEdge(edgesLayer, 'q_s4n', 'q_acc', '0–9');
-    addEdge(edgesLayer, 'q_s3z', 'q_acc', '1–9');
+    // Sequence fan-in bus at x=994 -> q_acc
+    addEdge(edgesLayer, 'q_s4n', 'q_acc', '0–9', {
+      customPath: 'M 905 684 L 986 684 Q 994 684 994 692 L 994 708 Q 994 716 1002 716 L 1040 716',
+      labelX: 948,
+      labelY: 684
+    });
+    addEdge(edgesLayer, 'q_s3z', 'q_acc', '1–9', {
+      customPath: 'M 905 750 L 986 750 Q 994 750 994 742 L 994 724 Q 994 716 1002 716 L 1040 716',
+      labelX: 948,
+      labelY: 750
+    });
 
     // Explicit Dead-State Edges
     const pS3z = NODE_POS.q_s3z;
