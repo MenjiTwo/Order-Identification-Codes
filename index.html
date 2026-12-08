@@ -26,6 +26,7 @@
   <main class="msme-shell">
     <section class="msme-card" aria-labelledby="msme-title">
       <div class="msme-card-head">
+        <span class="msme-kicker">Order Verification</span>
         <h1 id="msme-title">Order Code Checker</h1>
         <p class="msme-subtitle">Enter an MSME order code to check if it is valid.</p>
       </div>
@@ -49,6 +50,7 @@
       </form>
 
       <div class="msme-result" id="msme-result" data-status="idle" role="status" aria-live="polite" hidden>
+        <span class="verify-stamp" id="msme-stamp" aria-hidden="true" hidden></span>
         <div class="msme-result-top">
           <span class="msme-result-icon" id="msme-result-icon" aria-hidden="true"></span>
           <strong class="msme-result-title" id="msme-result-title"></strong>

@@ -38,6 +38,7 @@
       </div>
 
       <div class="verdict-banner" id="verdict-banner" data-status="idle" role="status" aria-live="polite">
+        <span class="verify-stamp" id="verdict-stamp" aria-hidden="true" hidden></span>
         <div class="verdict-indicator">
           <span class="verdict-dot" aria-hidden="true"></span>
           <span class="verdict-label" id="verdict-label">Ready</span>
@@ -142,16 +143,16 @@
                   <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#94A3B8" />
                 </marker>
                 <marker id="arrow-visited" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155" />
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0F172A" />
                 </marker>
                 <marker id="arrow-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1D4ED8" />
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0284C7" />
                 </marker>
                 <marker id="arrow-accept" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803D" />
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669" />
                 </marker>
                 <marker id="arrow-dead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#B91C1C" />
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626" />
                 </marker>
                 <marker id="arrow-muted-dead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#CBD5E1" />
@@ -216,6 +217,7 @@
           <div class="panel-body">
             <!-- Compact live verdict readout shown inside zoomed fullscreen sidebar -->
             <div class="zoom-verdict-box" id="zoom-verdict-box" data-status="idle" aria-live="polite">
+              <span class="verify-stamp verify-stamp-sm" id="zoom-verdict-stamp" aria-hidden="true" hidden></span>
               <div class="verdict-indicator">
                 <span class="verdict-dot" aria-hidden="true"></span>
                 <span class="verdict-label" id="zoom-verdict-label">Ready</span>

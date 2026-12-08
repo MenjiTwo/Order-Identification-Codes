@@ -608,6 +608,25 @@
     return { status: 'rejected', title: 'Invalid Order Code', reason };
   }
 
+  function updateStamp(stampEl, status) {
+    if (!stampEl) return;
+    if (status === 'accepted' || status === 'rejected') {
+      const nextText = status === 'accepted' ? 'VERIFIED' : 'REJECTED';
+      const changed = stampEl.hidden || stampEl.textContent !== nextText;
+      stampEl.textContent = nextText;
+      stampEl.setAttribute('data-status', status);
+      stampEl.hidden = false;
+      if (changed) {
+        stampEl.classList.remove('is-pop');
+        void stampEl.offsetWidth;
+        stampEl.classList.add('is-pop');
+      }
+    } else {
+      stampEl.hidden = true;
+      stampEl.classList.remove('is-pop');
+    }
+  }
+
   // =========================================================================
   // 1b. Plain MSME Homepage Controller (index.html)
   // =========================================================================
@@ -615,6 +634,7 @@
     const form = document.getElementById('msme-form');
     const input = document.getElementById('msme-input');
     const resultBox = document.getElementById('msme-result');
+    const resultStamp = document.getElementById('msme-stamp');
     const resultIcon = document.getElementById('msme-result-icon');
     const resultTitle = document.getElementById('msme-result-title');
     const resultReason = document.getElementById('msme-result-reason');
@@ -637,6 +657,7 @@
       resultIcon.textContent = msg.status === 'accepted' ? '✓' : '✕';
       resultTitle.textContent = msg.title;
       resultReason.textContent = msg.reason;
+      updateStamp(resultStamp, msg.status);
 
       if (solutionLink) {
         solutionLink.textContent = msg.status === 'accepted'
@@ -1312,9 +1333,11 @@
     traceScroll: document.getElementById('trace-scroll'),
     traceCountMeta: document.getElementById('trace-count-meta'),
     verdictBanner: document.getElementById('verdict-banner'),
+    verdictStamp: document.getElementById('verdict-stamp'),
     verdictLabel: document.getElementById('verdict-label'),
     verdictReason: document.getElementById('verdict-reason'),
     zoomVerdictBox: document.getElementById('zoom-verdict-box'),
+    zoomVerdictStamp: document.getElementById('zoom-verdict-stamp'),
     zoomVerdictLabel: document.getElementById('zoom-verdict-label'),
     zoomVerdictReason: document.getElementById('zoom-verdict-reason'),
     stageFocusGrid: document.getElementById('stage-focus-grid'),
@@ -1572,11 +1595,13 @@
     dom.verdictBanner.setAttribute('data-status', sim.verdictStatus);
     setRichStateText(dom.verdictLabel, sim.verdictLabel);
     setRichStateText(dom.verdictReason, sim.verdictReason);
+    updateStamp(dom.verdictStamp, sim.verdictStatus);
 
     if (dom.zoomVerdictBox && dom.zoomVerdictLabel && dom.zoomVerdictReason) {
       dom.zoomVerdictBox.setAttribute('data-status', sim.verdictStatus);
       setRichStateText(dom.zoomVerdictLabel, sim.verdictLabel);
       setRichStateText(dom.zoomVerdictReason, sim.verdictReason);
+      updateStamp(dom.zoomVerdictStamp, sim.verdictStatus);
     }
 
     const headText = sim.cursor < sim.inputStr.length
