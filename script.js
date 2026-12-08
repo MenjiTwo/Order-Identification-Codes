@@ -744,35 +744,35 @@
     q_m1_N:   { x: 1012, y: 184, row: 1 },
 
     // Row 2: Month 2nd Digit -> 4 Day-Cap Classes -> 5 Day 2nd-Digit States -> Sep2
-    q_m0_L:    { x: 132,  y: 358, row: 2, stack: 'm0' },
+    q_m0_L:    { x: 132,  y: 356, row: 2, stack: 'm0' },
     q_m0_N:    { x: 132,  y: 434, row: 2, stack: 'm0' },
-    q_m1x:     { x: 132,  y: 514, row: 2 },
-    q_d_feb29: { x: 416,  y: 346, row: 2, stack: 'dcap' },
-    q_d_feb28: { x: 416,  y: 404, row: 2, stack: 'dcap' },
-    q_d_30:    { x: 416,  y: 462, row: 2, stack: 'dcap' },
-    q_d_31:    { x: 416,  y: 520, row: 2 },
-    q_d0:      { x: 740,  y: 340, row: 2, stack: 'dd' },
-    q_d12:     { x: 740,  y: 386, row: 2, stack: 'dd' },
-    q_d28:     { x: 740,  y: 432, row: 2, stack: 'dd' },
-    q_d30:     { x: 740,  y: 478, row: 2, stack: 'dd' },
-    q_d31:     { x: 740,  y: 524, row: 2 },
-    q_sep2:    { x: 1018, y: 432, row: 2 },
+    q_m1x:     { x: 132,  y: 548, row: 2 },
+    q_d_feb29: { x: 436,  y: 356, row: 2, stack: 'dcap' },
+    q_d_feb28: { x: 436,  y: 434, row: 2, stack: 'dcap' },
+    q_d_30:    { x: 436,  y: 514, row: 2, stack: 'dcap' },
+    q_d_31:    { x: 436,  y: 584, row: 2 },
+    q_d0:      { x: 768,  y: 348, row: 2, stack: 'dd' },
+    q_d12:     { x: 768,  y: 400, row: 2, stack: 'dd' },
+    q_d28:     { x: 768,  y: 456, row: 2, stack: 'dd' },
+    q_d30:     { x: 768,  y: 522, row: 2, stack: 'dd' },
+    q_d31:     { x: 768,  y: 592, row: 2 },
+    q_sep2:    { x: 1022, y: 456, row: 2 },
 
     // Row 3: Category (01-05) + Sep3 (-) + Sequence (0001-9999) + Accept
-    q_c1:   { x: 92,   y: 662, row: 3 },
-    q_c2:   { x: 212,  y: 662, row: 3 },
-    q_sep3: { x: 334,  y: 662, row: 3 },
-    q_s1:   { x: 468,  y: 662, row: 3 },
-    q_s2n:  { x: 604,  y: 630, row: 3, track: 'top' },
-    q_s3n:  { x: 746,  y: 630, row: 3, track: 'top' },
-    q_s4n:  { x: 888,  y: 630, row: 3, track: 'top' },
-    q_s1z:  { x: 604,  y: 696, row: 3, track: 'bottom' },
-    q_s2z:  { x: 746,  y: 696, row: 3, track: 'bottom' },
-    q_s3z:  { x: 888,  y: 696, row: 3, track: 'bottom' },
-    q_acc:  { x: 1064, y: 662, row: 3 },
+    q_c1:   { x: 92,   y: 716, row: 3 },
+    q_c2:   { x: 212,  y: 716, row: 3 },
+    q_sep3: { x: 334,  y: 716, row: 3 },
+    q_s1:   { x: 468,  y: 716, row: 3 },
+    q_s2n:  { x: 604,  y: 684, row: 3, track: 'top' },
+    q_s3n:  { x: 746,  y: 684, row: 3, track: 'top' },
+    q_s4n:  { x: 888,  y: 684, row: 3, track: 'top' },
+    q_s1z:  { x: 604,  y: 750, row: 3, track: 'bottom' },
+    q_s2z:  { x: 746,  y: 750, row: 3, track: 'bottom' },
+    q_s3z:  { x: 888,  y: 750, row: 3, track: 'bottom' },
+    q_acc:  { x: 1064, y: 716, row: 3 },
 
     // Row 4: Trap State
-    q_dead: { x: 580,  y: 816, row: 4 }
+    q_dead: { x: 580,  y: 870, row: 4 }
   };
 
   function svgEl(tag, attrs = {}) {
@@ -901,7 +901,7 @@
 
     // Wrap rails from Row 1 (q_m1_L, q_m1_N) -> Row 2 Col 1 (q_m0_L, q_m0_N, q_m1x)
     addEdge(edgesLayer, 'q_m1_L', 'q_m0_L', '0 (Leap 01–09)', {
-      customPath: 'M 1044 82 L 1094 82 Q 1102 82 1102 90 L 1102 248 Q 1102 256 1094 256 L 140 256 Q 132 256 132 264 L 132 341',
+      customPath: 'M 1044 82 L 1094 82 Q 1102 82 1102 90 L 1102 248 Q 1102 256 1094 256 L 140 256 Q 132 256 132 264 L 132 339',
       labelX: 390,
       labelY: 256
     });
@@ -911,56 +911,137 @@
       labelY: 274
     });
     addEdge(edgesLayer, 'q_m1_L', 'q_m1x', '1 (Shared 10–12)', {
-      customPath: 'M 1042 90 L 1054 90 Q 1062 90 1062 98 L 1062 284 Q 1062 292 1054 292 L 42 292 Q 34 292 34 300 L 34 506 Q 34 514 42 514 L 102 514',
+      customPath: 'M 1042 90 L 1054 90 Q 1062 90 1062 98 L 1062 284 Q 1062 292 1054 292 L 42 292 Q 34 292 34 300 L 34 540 Q 34 548 42 548 L 102 548',
       labelX: 815,
       labelY: 292
     });
     addEdge(edgesLayer, 'q_m1_N', 'q_m1x', '1 (Shared 10–12)', {
-      customPath: 'M 1042 192 L 1054 192 Q 1062 192 1062 200 L 1062 284 Q 1062 292 1054 292 L 42 292 Q 34 292 34 300 L 34 506 Q 34 514 42 514 L 102 514',
+      customPath: 'M 1042 192 L 1054 192 Q 1062 192 1062 200 L 1062 284 Q 1062 292 1054 292 L 42 292 Q 34 292 34 300 L 34 540 Q 34 548 42 548 L 102 548',
       labelX: 815,
       labelY: 292
     });
 
-    // Row 2 Col 1 -> Col 2 (Month 2nd Digit -> 4 Day-Cap Classes)
-    addEdge(edgesLayer, 'q_m0_L', 'q_d_feb29', '2 (Feb 29)', { labelT: 0.50 });
-    addEdge(edgesLayer, 'q_m0_L', 'q_d_30', '4,6,9', { labelT: 0.28 });
-    addEdge(edgesLayer, 'q_m0_L', 'q_d_31', '1,3,5,7,8', { labelT: 0.72 });
+    // Row 2 Col 1 -> Col 2 (Clean orthogonal bus routing; direct Feb lanes)
+    addEdge(edgesLayer, 'q_m0_L', 'q_d_feb29', '2 (Feb 29)', {
+      customPath: 'M 164 356 L 395 356',
+      labelX: 244,
+      labelY: 356
+    });
+    addEdge(edgesLayer, 'q_m0_N', 'q_d_feb28', '2 (Feb 28)', {
+      customPath: 'M 164 434 L 395 434',
+      labelX: 244,
+      labelY: 434
+    });
+    // Shared 30-day bus (4,6,9) at x=322 -> q_d_30
+    addEdge(edgesLayer, 'q_m0_L', 'q_d_30', '4,6,9', {
+      customPath: 'M 160 366 L 314 366 Q 322 366 322 374 L 322 500 Q 322 508 330 508 L 403 508',
+      labelX: 364,
+      labelY: 508
+    });
+    addEdge(edgesLayer, 'q_m0_N', 'q_d_30', '4,6,9', {
+      customPath: 'M 160 444 L 314 444 Q 322 444 322 452 L 322 500 Q 322 508 330 508 L 403 508',
+      labelX: 364,
+      labelY: 508
+    });
+    // Shared 31-day bus (1,3,5,7,8) at x=294 -> q_d_31
+    addEdge(edgesLayer, 'q_m0_L', 'q_d_31', '1,3,5,7,8', {
+      customPath: 'M 132 371 L 132 384 Q 132 392 140 392 L 286 392 Q 294 392 294 400 L 294 570 Q 294 578 302 578 L 403 578',
+      labelX: 352,
+      labelY: 578
+    });
+    addEdge(edgesLayer, 'q_m0_N', 'q_d_31', '1,3,5,7,8', {
+      customPath: 'M 132 449 L 132 462 Q 132 470 140 470 L 286 470 Q 294 470 294 478 L 294 570 Q 294 578 302 578 L 403 578',
+      labelX: 352,
+      labelY: 578
+    });
+    // Shared 10-12 (q_m1x) -> q_d_30 ('1') & q_d_31 ('0,2')
+    addEdge(edgesLayer, 'q_m1x', 'q_d_30', '1', {
+      customPath: 'M 160 542 L 210 542 Q 218 542 218 534 L 218 529 Q 218 521 226 521 L 403 521',
+      labelX: 252,
+      labelY: 521
+    });
+    addEdge(edgesLayer, 'q_m1x', 'q_d_31', '0,2', {
+      customPath: 'M 160 554 L 210 554 Q 218 554 218 562 L 218 584 Q 218 592 226 592 L 403 592',
+      labelX: 252,
+      labelY: 592
+    });
 
-    addEdge(edgesLayer, 'q_m0_N', 'q_d_feb28', '2 (Feb 28)', { labelT: 0.52 });
-    addEdge(edgesLayer, 'q_m0_N', 'q_d_30', '4,6,9', { labelT: 0.52 });
-    addEdge(edgesLayer, 'q_m0_N', 'q_d_31', '1,3,5,7,8', { labelT: 0.34 });
+    // Row 2 Col 2 -> Col 3 (Orthogonal subway trunks for '0' and '1,2'; direct unique lanes)
+    // Trunk A: '0' bus at x=548 -> q_d0 (y=348)
+    addEdge(edgesLayer, 'q_d_feb29', 'q_d0', '0', {
+      customPath: 'M 475 348 L 749 348',
+      labelX: 682,
+      labelY: 348
+    });
+    addEdge(edgesLayer, 'q_d_feb28', 'q_d0', '0', {
+      customPath: 'M 475 424 L 540 424 Q 548 424 548 416 L 548 356 Q 548 348 556 348 L 749 348',
+      labelX: 682,
+      labelY: 348
+    });
+    addEdge(edgesLayer, 'q_d_30', 'q_d0', '0', {
+      customPath: 'M 467 504 L 540 504 Q 548 504 548 496 L 548 356 Q 548 348 556 348 L 749 348',
+      labelX: 682,
+      labelY: 348
+    });
+    addEdge(edgesLayer, 'q_d_31', 'q_d0', '0', {
+      customPath: 'M 467 574 L 540 574 Q 548 574 548 566 L 548 356 Q 548 348 556 348 L 749 348',
+      labelX: 682,
+      labelY: 348
+    });
 
-    addEdge(edgesLayer, 'q_m1x', 'q_d_30', '1', { labelT: 0.32 });
-    addEdge(edgesLayer, 'q_m1x', 'q_d_31', '0,2', { labelT: 0.60 });
+    // Trunk B: '1,2' bus at x=592 -> q_d12 (y=394)
+    addEdge(edgesLayer, 'q_d_feb29', 'q_d12', '1,2', {
+      customPath: 'M 475 364 L 584 364 Q 592 364 592 372 L 592 386 Q 592 394 600 394 L 750 394',
+      labelX: 652,
+      labelY: 394
+    });
+    addEdge(edgesLayer, 'q_d_30', 'q_d12', '1,2', {
+      customPath: 'M 467 513 L 584 513 Q 592 513 592 505 L 592 402 Q 592 394 600 394 L 750 394',
+      labelX: 652,
+      labelY: 394
+    });
+    addEdge(edgesLayer, 'q_d_31', 'q_d12', '1,2', {
+      customPath: 'M 467 583 L 584 583 Q 592 583 592 575 L 592 402 Q 592 394 600 394 L 750 394',
+      labelX: 652,
+      labelY: 394
+    });
 
-    // Row 2 Col 2 -> Col 3 (Day-Cap -> 5 Day 2nd-Digit States)
-    addEdge(edgesLayer, 'q_d_feb29', 'q_d0', '0', { labelT: 0.44 });
-    addEdge(edgesLayer, 'q_d_feb29', 'q_d12', '1,2', { labelT: 0.30 });
+    // Distinct non-leap Feb '1' spur -> q_d12 (y=409)
+    addEdge(edgesLayer, 'q_d_feb28', 'q_d12', '1', {
+      customPath: 'M 475 434 L 622 434 Q 630 434 630 426 L 630 417 Q 630 409 638 409 L 751 409',
+      labelX: 698,
+      labelY: 409
+    });
 
-    addEdge(edgesLayer, 'q_d_feb28', 'q_d0', '0', { labelT: 0.26 });
-    addEdge(edgesLayer, 'q_d_feb28', 'q_d12', '1', { labelT: 0.52 });
-    addEdge(edgesLayer, 'q_d_feb28', 'q_d28', '2', { labelT: 0.50 });
-
-    addEdge(edgesLayer, 'q_d_30', 'q_d0', '0', { labelT: 0.64 });
-    addEdge(edgesLayer, 'q_d_30', 'q_d12', '1,2', { labelT: 0.70 });
-    addEdge(edgesLayer, 'q_d_30', 'q_d30', '3', { labelT: 0.48 });
-
-    addEdge(edgesLayer, 'q_d_31', 'q_d0', '0', { labelT: 0.80 });
-    addEdge(edgesLayer, 'q_d_31', 'q_d12', '1,2', { labelT: 0.82 });
-    addEdge(edgesLayer, 'q_d_31', 'q_d31', '3', { labelT: 0.50 });
+    // Direct unique day-ceiling lanes (Feb 28 -> q_d28, 30d -> q_d30, 31d -> q_d31)
+    addEdge(edgesLayer, 'q_d_feb28', 'q_d28', '2', {
+      customPath: 'M 475 444 L 622 444 Q 630 444 630 450 Q 630 456 638 456 L 749 456',
+      labelX: 682,
+      labelY: 456
+    });
+    addEdge(edgesLayer, 'q_d_30', 'q_d30', '3', {
+      customPath: 'M 467 522 L 749 522',
+      labelX: 682,
+      labelY: 522
+    });
+    addEdge(edgesLayer, 'q_d_31', 'q_d31', '3', {
+      customPath: 'M 467 592 L 749 592',
+      labelX: 682,
+      labelY: 592
+    });
 
     // Row 2 Col 3 -> Col 4 (Day 2nd Digit -> Sep2)
-    addEdge(edgesLayer, 'q_d0', 'q_sep2', '1–9', { labelT: 0.52 });
-    addEdge(edgesLayer, 'q_d12', 'q_sep2', '0–9', { labelT: 0.42 });
+    addEdge(edgesLayer, 'q_d0', 'q_sep2', '1–9', { labelT: 0.48 });
+    addEdge(edgesLayer, 'q_d12', 'q_sep2', '0–9', { labelT: 0.40 });
     addEdge(edgesLayer, 'q_d28', 'q_sep2', '0–8 (9→dead)', { labelT: 0.48 });
-    addEdge(edgesLayer, 'q_d30', 'q_sep2', '0', { labelT: 0.42 });
-    addEdge(edgesLayer, 'q_d31', 'q_sep2', '0–1', { labelT: 0.52 });
+    addEdge(edgesLayer, 'q_d30', 'q_sep2', '0', { labelT: 0.40 });
+    addEdge(edgesLayer, 'q_d31', 'q_sep2', '0–1', { labelT: 0.48 });
 
     // Wrap rail: q_sep2 -> q_c1
     addEdge(edgesLayer, 'q_sep2', 'q_c1', '-', {
-      customPath: 'M 1018 447 L 1018 568 Q 1018 576 1010 576 L 100 576 Q 92 576 92 584 L 92 643',
+      customPath: 'M 1022 471 L 1022 622 Q 1022 630 1014 630 L 100 630 Q 92 630 92 638 L 92 697',
       labelX: 555,
-      labelY: 576
+      labelY: 630
     });
 
     // Row 3: Category + Sequence ladder + Accept
@@ -990,16 +1071,16 @@
 
     addEdge(edgesLayer, 'q_s3z', 'q_dead', '0 (rejects 0000)', {
       isStaticDead: true,
-      customPath: `M ${pS3z.x} ${pS3z.y + NODE_RADIUS} L ${pS3z.x} 798 Q ${pS3z.x} 806 ${pS3z.x - 8} 806 L ${pDead.x + 31} 806`,
+      customPath: `M ${pS3z.x} ${pS3z.y + NODE_RADIUS} L ${pS3z.x} 852 Q ${pS3z.x} 860 ${pS3z.x - 8} 860 L ${pDead.x + 31} 860`,
       labelX: 760,
-      labelY: 806
+      labelY: 860
     });
 
     addEdge(edgesLayer, 'q_acc', 'q_dead', 'Σ (extra)', {
       isStaticDead: true,
-      customPath: `M ${pAcc.x} ${pAcc.y + ACCEPT_OUTER_RADIUS} L ${pAcc.x} 820 Q ${pAcc.x} 828 ${pAcc.x - 8} 828 L ${pDead.x + 30} 828`,
+      customPath: `M ${pAcc.x} ${pAcc.y + ACCEPT_OUTER_RADIUS} L ${pAcc.x} 874 Q ${pAcc.x} 882 ${pAcc.x - 8} 882 L ${pDead.x + 30} 882`,
       labelX: 845,
-      labelY: 828
+      labelY: 882
     });
 
     addEdge(edgesLayer, 'q_dead', 'q_dead', 'Σ', {
@@ -1523,8 +1604,12 @@
       ? `${sim.lastTransition.from}->${sim.lastTransition.to}`
       : null;
 
+    const edgesLayer = document.getElementById('svg-edges-layer');
+    const visitedToRaise = [];
+    let activeToRaise = null;
+
     for (const [key, edgeObj] of edgeElements.entries()) {
-      const { path, pillBg, textEl, isStaticDead } = edgeObj;
+      const { group, path, pillBg, textEl, isStaticDead } = edgeObj;
       path.classList.remove('is-visited', 'is-active', 'is-accept-edge', 'is-active-dead');
       pillBg.classList.remove('is-active', 'is-accept', 'is-dead');
       textEl.classList.remove('is-active', 'is-accept', 'is-dead');
@@ -1538,6 +1623,7 @@
           path.setAttribute('marker-end', 'url(#arrow-dead)');
           pillBg.classList.add('is-dead');
           textEl.classList.add('is-dead');
+          activeToRaise = group;
         }
         continue;
       }
@@ -1558,12 +1644,20 @@
           pillBg.classList.add('is-active');
           textEl.classList.add('is-active');
         }
+        activeToRaise = group;
       } else if (isVisited) {
         path.classList.add('is-visited');
         path.setAttribute('marker-end', 'url(#arrow-visited)');
+        visitedToRaise.push(group);
       } else {
         path.setAttribute('marker-end', 'url(#arrow-default)');
       }
+    }
+
+    // Elevate visited & active edges above shared inactive bus trunks
+    if (edgesLayer) {
+      for (const g of visitedToRaise) edgesLayer.appendChild(g);
+      if (activeToRaise) edgesLayer.appendChild(activeToRaise);
     }
 
     dom.dynamicDeadLayer.replaceChildren();
@@ -1582,7 +1676,7 @@
     let d = '';
 
     if (pFrom.row === 1 || pFrom.row === 2) {
-      const gutterY = pFrom.row === 1 ? 245 : 568;
+      const gutterY = pFrom.row === 1 ? 245 : 622;
       const useLeft = pFrom.x <= 460;
       const marginX = useLeft ? 16 : 1142;
       const busDir = marginX < pDead.x ? 6 : -6;
@@ -1590,24 +1684,24 @@
       if (pFrom.stack) {
         const exitRight = pFrom.stack === 'dd' || pFrom.stack === 'yeven' || pFrom.stack === 'm1l';
         const edgeX = pFrom.x + (exitRight ? halfW : -halfW);
-        const channelMap = { chan: 186, yeven: 822, m1l: 1122, m0: 84, dcap: 332, dd: 836 };
+        const channelMap = { chan: 186, yeven: 822, m1l: 1122, m0: 84, dcap: 382, dd: 816 };
         const channelX = channelMap[pFrom.stack] || (pFrom.x + (exitRight ? 42 : -42));
         const sx = exitRight ? 6 : -6;
         const gDir = channelX > marginX ? -6 : 6;
-        d = `M ${edgeX} ${pFrom.y} L ${channelX - sx} ${pFrom.y} Q ${channelX} ${pFrom.y} ${channelX} ${pFrom.y + 6} L ${channelX} ${gutterY - 6} Q ${channelX} ${gutterY} ${channelX + gDir} ${gutterY} L ${marginX - gDir} ${gutterY} Q ${marginX} ${gutterY} ${marginX} ${gutterY + 6} L ${marginX} 752 Q ${marginX} 758 ${marginX + busDir} 758 L ${pDead.x - busDir} 758 Q ${pDead.x} 758 ${pDead.x} 764 L ${pDead.x} ${deadTopY - 2}`;
+        d = `M ${edgeX} ${pFrom.y} L ${channelX - sx} ${pFrom.y} Q ${channelX} ${pFrom.y} ${channelX} ${pFrom.y + 6} L ${channelX} ${gutterY - 6} Q ${channelX} ${gutterY} ${channelX + gDir} ${gutterY} L ${marginX - gDir} ${gutterY} Q ${marginX} ${gutterY} ${marginX} ${gutterY + 6} L ${marginX} 806 Q ${marginX} 812 ${marginX + busDir} 812 L ${pDead.x - busDir} 812 Q ${pDead.x} 812 ${pDead.x} 818 L ${pDead.x} ${deadTopY - 2}`;
       } else {
         const startY = pFrom.y + halfH;
         const dirX = useLeft ? -6 : 6;
-        d = `M ${pFrom.x} ${startY} L ${pFrom.x} ${gutterY - 6} Q ${pFrom.x} ${gutterY} ${pFrom.x + dirX} ${gutterY} L ${marginX - dirX} ${gutterY} Q ${marginX} ${gutterY} ${marginX} ${gutterY + 6} L ${marginX} 752 Q ${marginX} 758 ${marginX + busDir} 758 L ${pDead.x - busDir} 758 Q ${pDead.x} 758 ${pDead.x} 764 L ${pDead.x} ${deadTopY - 2}`;
+        d = `M ${pFrom.x} ${startY} L ${pFrom.x} ${gutterY - 6} Q ${pFrom.x} ${gutterY} ${pFrom.x + dirX} ${gutterY} L ${marginX - dirX} ${gutterY} Q ${marginX} ${gutterY} ${marginX} ${gutterY + 6} L ${marginX} 806 Q ${marginX} 812 ${marginX + busDir} 812 L ${pDead.x - busDir} 812 Q ${pDead.x} 812 ${pDead.x} 818 L ${pDead.x} ${deadTopY - 2}`;
       }
     } else {
       const startY = pFrom.y + halfH;
       const dropX = pFrom.track === 'top' ? pFrom.x + 30 : pFrom.x;
       if (pFrom.track === 'top') {
-        d = `M ${pFrom.x} ${startY} L ${pFrom.x} 652 Q ${pFrom.x} 658 ${pFrom.x + 6} 658 L ${dropX - 6} 658 Q ${dropX} 658 ${dropX} 664 L ${dropX} 752 Q ${dropX} 758 ${dropX - 6} 758 L ${pDead.x + 6} 758 Q ${pDead.x} 758 ${pDead.x} 764 L ${pDead.x} ${deadTopY - 2}`;
+        d = `M ${pFrom.x} ${startY} L ${pFrom.x} 706 Q ${pFrom.x} 712 ${pFrom.x + 6} 712 L ${dropX - 6} 712 Q ${dropX} 712 ${dropX} 718 L ${dropX} 806 Q ${dropX} 812 ${dropX - 6} 812 L ${pDead.x + 6} 812 Q ${pDead.x} 812 ${pDead.x} 818 L ${pDead.x} ${deadTopY - 2}`;
       } else {
         const busDir = dropX < pDead.x ? 6 : -6;
-        d = `M ${dropX} ${startY} L ${dropX} 752 Q ${dropX} 758 ${dropX + busDir} 758 L ${pDead.x - busDir} 758 Q ${pDead.x} 758 ${pDead.x} 764 L ${pDead.x} ${deadTopY - 2}`;
+        d = `M ${dropX} ${startY} L ${dropX} 806 Q ${dropX} 812 ${dropX + busDir} 812 L ${pDead.x - busDir} 812 Q ${pDead.x} 812 ${pDead.x} 818 L ${pDead.x} ${deadTopY - 2}`;
       }
     }
 
@@ -1623,7 +1717,7 @@
     const badgeWidth = Math.max(82, badgePlainLen * 6.8 + 14);
     const badgeBg = svgEl('rect', {
       x: pDead.x - badgeWidth / 2,
-      y: 764,
+      y: 818,
       width: badgeWidth,
       height: 19,
       rx: 4,
@@ -1631,7 +1725,7 @@
     });
     const badgeLabel = svgEl('text', {
       x: pDead.x,
-      y: 776.5,
+      y: 830.5,
       class: 'edge-label is-dead',
       'text-anchor': 'middle'
     });

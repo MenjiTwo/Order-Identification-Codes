@@ -133,7 +133,7 @@
           <div class="diagram-stage">
             <svg
               id="dfa-svg"
-              viewBox="0 0 1160 886"
+              viewBox="0 0 1160 940"
               role="img"
               aria-label="Deterministic Finite Automaton state-transition diagram for CC-YYMMDD-KK-NNNN with leap-year validation"
             >
@@ -171,24 +171,24 @@
                 <text x="1012" y="214" class="edge-label-muted" text-anchor="middle">Non-Leap</text>
 
                 <!-- Row 2: Calendar-Aware Month & Leap-Aware Day Bounds -->
-                <rect x="74" y="304" width="1054" height="258" rx="8" class="zone-box zone-year" />
+                <rect x="74" y="304" width="1054" height="314" rx="8" class="zone-box zone-year" />
                 <text x="158" y="322" class="zone-title zone-title-year">2b. Calendar-Aware Month (01&ndash;12) &amp; Leap-Aware Day Bounds (Feb 28 vs Feb 29, 30d, 31d) + Sep</text>
 
                 <!-- Row 3 Left: Category -->
-                <rect x="30" y="590" width="368" height="136" rx="8" class="zone-box zone-cat" />
-                <text x="114" y="608" class="zone-title zone-title-cat">3. Category (01&ndash;05) + Sep</text>
+                <rect x="30" y="644" width="368" height="136" rx="8" class="zone-box zone-cat" />
+                <text x="114" y="662" class="zone-title zone-title-cat">3. Category (01&ndash;05) + Sep</text>
 
                 <!-- Row 3 Right: Sequence -->
-                <rect x="414" y="590" width="714" height="136" rx="8" class="zone-box zone-seq" />
-                <text x="428" y="608" class="zone-title zone-title-seq">4. Sequence (0001&ndash;9999; rejects 0000)</text>
+                <rect x="414" y="644" width="714" height="136" rx="8" class="zone-box zone-seq" />
+                <text x="428" y="662" class="zone-title zone-title-seq">4. Sequence (0001&ndash;9999; rejects 0000)</text>
               </g>
 
               <!-- Representative Dead-State Error Bus -->
               <g class="dead-bus-layer" aria-hidden="true">
-                <path d="M 92 758 L 888 758" class="dead-bus-line" />
-                <line x1="580" y1="758" x2="580" y2="794" class="dead-bus-drop" marker-end="url(#arrow-muted-dead)" />
-                <rect x="494" y="764" width="172" height="19" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
-                <text x="580" y="777" class="edge-label-muted" text-anchor="middle">Any invalid char / mismatch</text>
+                <path d="M 92 812 L 888 812" class="dead-bus-line" />
+                <line x1="580" y1="812" x2="580" y2="848" class="dead-bus-drop" marker-end="url(#arrow-muted-dead)" />
+                <rect x="494" y="818" width="172" height="19" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+                <text x="580" y="831" class="edge-label-muted" text-anchor="middle">Any invalid char / mismatch</text>
               </g>
 
               <g id="svg-edges-layer"></g>
