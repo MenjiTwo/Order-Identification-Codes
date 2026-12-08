@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSME Order Code Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main Navigation">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>MSME Order Validator</span>
+      </a>
+      <div class="site-nav-links">
+        <a href="index.html" class="nav-link is-active" aria-current="page">Order Checker</a>
+        <a href="solution.html" class="nav-link" id="nav-solution-link">DFA Solution</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="msme-shell">
+    <section class="msme-card" aria-labelledby="msme-title">
+      <div class="msme-card-head">
+        <h1 id="msme-title">Order Code Checker</h1>
+        <p class="msme-subtitle">Enter an MSME order code to check if it is valid.</p>
+      </div>
+
+      <form id="msme-form" class="msme-form" novalidate>
+        <label for="msme-input" class="sr-only">Order Identification Code</label>
+        <div class="msme-input-row">
+          <input
+            type="text"
+            id="msme-input"
+            class="code-input msme-input"
+            placeholder="SH-261201-01-0042"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            autofocus
+          >
+          <button type="submit" id="msme-check-btn" class="btn btn-primary msme-btn">Check</button>
+        </div>
+      </form>
+
+      <div class="msme-result" id="msme-result" data-status="idle" role="status" aria-live="polite" hidden>
+        <div class="msme-result-top">
+          <span class="msme-result-icon" id="msme-result-icon" aria-hidden="true"></span>
+          <strong class="msme-result-title" id="msme-result-title"></strong>
+        </div>
+        <p class="msme-result-reason" id="msme-result-reason"></p>
+        <a href="solution.html" class="msme-solution-link" id="msme-solution-link">View step-by-step DFA solution &rarr;</a>
+      </div>
+
+      <div class="msme-format-note" aria-label="Order Code Format Guide">
+        <p class="format-line format-head">Format: <code>CC-YYMMDD-KK-NNNN</code></p>
+        <p class="format-line"><code>CC</code> (Channels): <code>SH</code>, <code>FB</code>, <code>TK</code>, <code>WK</code>, <code>LZ</code></p>
+        <p class="format-line"><code>YYMMDD</code> (Date): e.g., <code>261104</code> (Nov 4, 2026)</p>
+        <p class="format-line"><code>KK</code> (Category): <code>01&ndash;05</code></p>
+        <p class="format-line"><code>NNNN</code> (Sequence order): <code>0001&ndash;9999</code></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

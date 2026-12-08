@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DFA Solution &amp; Trace — MSME Order ID Validator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main Navigation">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>MSME Order Validator</span>
+      </a>
+      <div class="site-nav-links">
+        <a href="index.html" class="nav-link">Order Checker</a>
+        <a href="solution.html" class="nav-link is-active" aria-current="page">DFA Solution</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-shell">
+    <header class="spec-header">
+      <div class="spec-header-main">
+        <div class="spec-kicker">
+          <span class="spec-badge">DFA Validator</span>
+          <span class="spec-format">Format: <code>CC-YYMMDD-KK-NNNN</code></span>
+        </div>
+        <h1>MSME Order Identification Code Validator</h1>
+        <p class="spec-subtitle">
+          Validates 17-character order codes: channel (<code>SH</code>, <code>FB</code>, <code>TK</code>, <code>WK</code>, <code>LZ</code>),
+          leap-year-aware date (<code>YYMMDD</code>, <code>2000&ndash;2099</code>), category (<code>01</code>&ndash;<code>05</code>), and sequence (<code>0001</code>&ndash;<code>9999</code>).
+        </p>
+      </div>
+
+      <div class="verdict-banner" id="verdict-banner" data-status="idle" role="status" aria-live="polite">
+        <div class="verdict-indicator">
+          <span class="verdict-dot" aria-hidden="true"></span>
+          <span class="verdict-label" id="verdict-label">Ready</span>
+        </div>
+        <p class="verdict-reason" id="verdict-reason">Initialized at start state q0. Step through or validate an order code.</p>
+      </div>
+    </header>
+
+    <main class="solution-stack">
+      <!-- Row 1: Full-Width Order Code Input & Test Cases -->
+      <section class="panel panel-input-full" aria-labelledby="input-panel-title">
+        <div class="panel-header">
+          <h2 id="input-panel-title">Order Code Input &amp; Test Cases</h2>
+          <span class="panel-meta" id="input-length-meta">17 characters</span>
+        </div>
+        <div class="panel-body">
+          <div class="input-row">
+            <label for="order-input" class="sr-only">Order Identification Code</label>
+            <input
+              type="text"
+              id="order-input"
+              class="code-input"
+              value="SH-261201-01-0042"
+              placeholder="SH-261201-01-0042"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+            >
+            <button type="button" id="btn-instant" class="btn btn-primary">Instant Validate</button>
+          </div>
+
+          <div class="samples-group" aria-label="Sample Test Cases">
+            <span class="field-label">Quick Test Cases</span>
+            <div class="samples-grid samples-grid-full">
+              <button type="button" class="sample-btn sample-valid" data-sample="SH-261201-01-0042">
+                <code>SH-261201-01-0042</code>
+                <span class="sample-tag tag-valid">Valid</span>
+              </button>
+              <button type="button" class="sample-btn sample-valid" data-sample="TK-240229-03-1000">
+                <code>TK-240229-03-1000</code>
+                <span class="sample-tag tag-valid">Leap 2024</span>
+              </button>
+              <button type="button" class="sample-btn sample-valid" data-sample="LZ-000229-05-0001">
+                <code>LZ-000229-05-0001</code>
+                <span class="sample-tag tag-valid">Leap 2000</span>
+              </button>
+              <button type="button" class="sample-btn" data-sample="TK-260229-03-1000">
+                <code>TK-260229-03-1000</code>
+                <span class="sample-tag tag-invalid">Non-leap Feb 29</span>
+              </button>
+              <button type="button" class="sample-btn" data-sample="IG-261201-01-0042">
+                <code>IG-261201-01-0042</code>
+                <span class="sample-tag tag-invalid">Bad channel</span>
+              </button>
+              <button type="button" class="sample-btn" data-sample="WK-260431-01-0042">
+                <code>WK-260431-01-0042</code>
+                <span class="sample-tag tag-invalid">Apr 31</span>
+              </button>
+              <button type="button" class="sample-btn" data-sample="SH-261201-08-0042">
+                <code>SH-261201-08-0042</code>
+                <span class="sample-tag tag-invalid">Cat 08</span>
+              </button>
+              <button type="button" class="sample-btn" data-sample="FB-261201-01-0000">
+                <code>FB-261201-01-0000</code>
+                <span class="sample-tag tag-invalid">Seq 0000</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Row 2: State-Transition Diagram + Playback & Character Tape (Zoomable Fullscreen Stage) -->
+      <section class="stage-focus-grid" id="stage-focus-grid" aria-label="State-Transition Diagram and Playback">
+        <!-- State-Transition Diagram -->
+        <section class="panel panel-diagram" aria-labelledby="diagram-panel-title">
+          <div class="panel-header">
+            <h2 id="diagram-panel-title">State-Transition Diagram</h2>
+            <div class="diagram-header-actions">
+              <div class="diagram-readout">
+                <span>State: <strong id="diagram-active-state">q0</strong></span>
+                <span class="readout-sep">&middot;</span>
+                <span>Expects: <strong id="diagram-expected-input">S, F, T, W, or L</strong></span>
+              </div>
+              <button type="button" id="btn-zoom-diagram" class="btn btn-secondary btn-zoom" aria-pressed="false" title="Expand diagram and playback to fullscreen">
+                <svg class="zoom-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" />
+                </svg>
+                <span id="btn-zoom-label">Zoom</span>
+              </button>
+            </div>
+          </div>
+          <div class="diagram-stage">
+            <svg
+              id="dfa-svg"
+              viewBox="0 0 1160 886"
+              role="img"
+              aria-label="Deterministic Finite Automaton state-transition diagram for CC-YYMMDD-KK-NNNN with leap-year validation"
+            >
+              <defs>
+                <marker id="arrow-default" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#94A3B8" />
+                </marker>
+                <marker id="arrow-visited" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155" />
+                </marker>
+                <marker id="arrow-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1D4ED8" />
+                </marker>
+                <marker id="arrow-accept" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803D" />
+                </marker>
+                <marker id="arrow-dead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#B91C1C" />
+                </marker>
+                <marker id="arrow-muted-dead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#CBD5E1" />
+                </marker>
+              </defs>
+
+              <!-- Intuitive Format Segment Zones -->
+              <g class="diagram-zones-layer" aria-hidden="true">
+                <!-- Row 1 Left: Channel -->
+                <rect x="30" y="14" width="442" height="226" rx="8" class="zone-box zone-prefix" />
+                <text x="44" y="32" class="zone-title zone-title-prefix">1. Channel (SH, FB, TK, WK, LZ)</text>
+
+                <!-- Row 1 Right: Date Year (Leap vs Non-Leap) -->
+                <rect x="492" y="14" width="636" height="226" rx="8" class="zone-box zone-year" />
+                <text x="506" y="32" class="zone-title zone-title-year">2a. Date: Year (YY, 2000&ndash;2099) &mdash; Leap vs. Non-Leap Classification</text>
+                <text x="1012" y="60" class="edge-label-muted" text-anchor="middle">Leap</text>
+                <text x="1012" y="214" class="edge-label-muted" text-anchor="middle">Non-Leap</text>
+
+                <!-- Row 2: Calendar-Aware Month & Leap-Aware Day Bounds -->
+                <rect x="74" y="304" width="1054" height="258" rx="8" class="zone-box zone-year" />
+                <text x="158" y="322" class="zone-title zone-title-year">2b. Calendar-Aware Month (01&ndash;12) &amp; Leap-Aware Day Bounds (Feb 28 vs Feb 29, 30d, 31d) + Sep</text>
+
+                <!-- Row 3 Left: Category -->
+                <rect x="30" y="590" width="368" height="136" rx="8" class="zone-box zone-cat" />
+                <text x="114" y="608" class="zone-title zone-title-cat">3. Category (01&ndash;05) + Sep</text>
+
+                <!-- Row 3 Right: Sequence -->
+                <rect x="414" y="590" width="714" height="136" rx="8" class="zone-box zone-seq" />
+                <text x="428" y="608" class="zone-title zone-title-seq">4. Sequence (0001&ndash;9999; rejects 0000)</text>
+              </g>
+
+              <!-- Representative Dead-State Error Bus -->
+              <g class="dead-bus-layer" aria-hidden="true">
+                <path d="M 92 758 L 888 758" class="dead-bus-line" />
+                <line x1="580" y1="758" x2="580" y2="794" class="dead-bus-drop" marker-end="url(#arrow-muted-dead)" />
+                <rect x="494" y="764" width="172" height="19" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+                <text x="580" y="777" class="edge-label-muted" text-anchor="middle">Any invalid char / mismatch</text>
+              </g>
+
+              <g id="svg-edges-layer"></g>
+              <g id="svg-dynamic-dead-layer"></g>
+              <g id="svg-nodes-layer"></g>
+            </svg>
+          </div>
+          <div class="diagram-footer">
+            <div class="diagram-legend">
+              <span class="legend-item"><span class="swatch swatch-state-active"></span>Current state</span>
+              <span class="legend-item"><span class="swatch swatch-state-visited"></span>Visited</span>
+              <span class="legend-item"><span class="swatch swatch-state-accept"></span>Accepting (q_acc)</span>
+              <span class="legend-item"><span class="swatch swatch-state-dead"></span>Dead state (q_dead)</span>
+            </div>
+            <span class="diagram-hint" id="diagram-hint">Click any state node to inspect its rule</span>
+          </div>
+        </section>
+
+        <!-- Playback & Character Tape Panel (Beside Diagram in Normal & Zoomed Views) -->
+        <section class="panel panel-playback" aria-labelledby="tape-panel-title">
+          <div class="panel-header">
+            <h2 id="tape-panel-title">Playback &amp; Character Tape</h2>
+            <span class="panel-meta" id="cursor-meta">Head: index 0 &middot; q0</span>
+          </div>
+          <div class="panel-body">
+            <!-- Compact live verdict readout shown inside zoomed fullscreen sidebar -->
+            <div class="zoom-verdict-box" id="zoom-verdict-box" data-status="idle" aria-live="polite">
+              <div class="verdict-indicator">
+                <span class="verdict-dot" aria-hidden="true"></span>
+                <span class="verdict-label" id="zoom-verdict-label">Ready</span>
+              </div>
+              <p class="zoom-verdict-reason" id="zoom-verdict-reason">Initialized at start state q0.</p>
+            </div>
+
+            <div class="controls-bar">
+              <div class="controls-primary">
+                <button type="button" id="btn-back" class="btn btn-secondary" title="Step back one character (Left Arrow)">Step Back</button>
+                <button type="button" id="btn-step" class="btn btn-secondary" title="Advance one character (Right Arrow)">Step Next</button>
+                <button type="button" id="btn-autorun" class="btn btn-secondary">Auto-Run</button>
+                <button type="button" id="btn-reset" class="btn btn-ghost">Reset</button>
+              </div>
+              <div class="speed-control">
+                <label for="speed-select" class="field-label">Speed</label>
+                <select id="speed-select" class="select-control">
+                  <option value="700">Slow</option>
+                  <option value="320" selected>Normal</option>
+                  <option value="110">Fast</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="tape-wrapper">
+              <div class="tape-strip tape-strip-wrapped" id="tape-strip" role="list" aria-label="Character input tape"></div>
+            </div>
+
+            <div class="tape-legend">
+              <span class="legend-item"><span class="swatch swatch-cursor"></span>Read head</span>
+              <span class="legend-item"><span class="swatch swatch-valid"></span>Valid step</span>
+              <span class="legend-item"><span class="swatch swatch-trap"></span>Triggered trap</span>
+              <span class="legend-item"><span class="swatch swatch-dead-after"></span>Dead loop</span>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Row 3: Full-Width Step-by-Step Transition Trace -->
+      <section class="panel panel-trace" aria-labelledby="trace-panel-title">
+        <div class="panel-header">
+          <h2 id="trace-panel-title">Step-by-Step Transition Trace</h2>
+          <span class="panel-meta" id="trace-count-meta">0 transitions</span>
+        </div>
+        <div class="table-scroll" id="trace-scroll">
+          <table class="trace-table">
+            <thead>
+              <tr>
+                <th scope="col">Step</th>
+                <th scope="col">Idx</th>
+                <th scope="col">Char</th>
+                <th scope="col">From</th>
+                <th scope="col">To</th>
+                <th scope="col">Rule Evaluation</th>
+              </tr>
+            </thead>
+            <tbody id="trace-tbody">
+              <tr class="trace-empty-row">
+                <td colspan="6">No transitions yet. Click Step Next, Auto-Run, or Instant Validate.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Row 4: Full-Width Formal 5-Tuple Definition -->
+      <details class="panel panel-formal" open>
+        <summary class="panel-header panel-summary">
+          <h2>Formal 5-Tuple Definition: M = (Q, &Sigma;, &delta;, q<sub>0</sub>, F)</h2>
+          <span class="summary-toggle">Collapse</span>
+        </summary>
+        <div class="panel-body formal-grid">
+          <div class="formal-item">
+            <div class="formal-key">States (Q)</div>
+            <div class="formal-val">
+              <code>37 states: q0..q_s4n, q_acc, q_dead</code>
+              <span class="formal-sub">36 leap-year &amp; calendar-branching states + 1 trap state</span>
+            </div>
+          </div>
+          <div class="formal-item">
+            <div class="formal-key">Alphabet (&Sigma;) &amp; Century</div>
+            <div class="formal-val">
+              <code>{ S,H,F,B,T,K,W,L,Z, '-', '0'..'9', ... }</code>
+              <span class="formal-sub">YY interpreted as 2000&ndash;2099 (20YY; leap iff YY mod 4 = 0)</span>
+            </div>
+          </div>
+          <div class="formal-item">
+            <div class="formal-key">Start &amp; Accept</div>
+            <div class="formal-val">
+              <code>q_start = q0</code> &middot; <code>F = { q_acc }</code>
+              <span class="formal-sub">Accepts strictly 17-char codes matching CC-YYMMDD-KK-NNNN</span>
+            </div>
+          </div>
+          <div class="formal-item formal-item-wide">
+            <div class="formal-key">Key Deterministic Rules (&delta;)</div>
+            <div class="formal-rules">
+              <span><code>Channel: SH | FB | TK | WK | LZ</code></span>
+              <span><code>Leap YY (2000&ndash;2099): even+{0,4,8} | odd+{2,6}</code></span>
+              <span><code>Feb (02): 01..29 (leap) | 01..28 (non-leap)</code></span>
+              <span><code>30d Months: 04,06,09,11 &rarr; 01..30</code></span>
+              <span><code>31d Months: 01,03,05,07,08,10,12 &rarr; 01..31</code></span>
+              <span><code>Category: 01..05</code></span>
+              <span><code>Sequence: 0001..9999 (q_s3z on '0' &rarr; q_dead)</code></span>
+              <span><code>&delta;(q_acc, c) = q_dead</code></span>
+              <span><code>&delta;(q_dead, c) = q_dead</code></span>
+            </div>
+          </div>
+        </div>
+      </details>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
