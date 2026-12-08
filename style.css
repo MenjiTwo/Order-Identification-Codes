@@ -53,6 +53,14 @@ code, pre, .mono {
   font-family: var(--font-mono);
 }
 
+sub {
+  font-size: 0.74em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  bottom: -0.22em;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -947,10 +955,20 @@ code, pre, .mono {
 
 .state-label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
   fill: var(--text-primary);
   pointer-events: none;
+}
+
+.state-label-sub {
+  font-size: 8.4px;
+  font-weight: 600;
+}
+
+.edge-label-sub {
+  font-size: 8.2px;
+  font-weight: 600;
 }
 
 /* Dynamic State Node Highlighting */

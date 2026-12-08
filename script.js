@@ -319,6 +319,35 @@
     return `'${ch}'`;
   }
 
+  function getStateSub(stateId) {
+    if (stateId === 'q0') return '0';
+    return stateId.startsWith('q_') ? stateId.slice(2) : stateId;
+  }
+
+  const STATE_TOKEN_RE = /\b(q0|q_[A-Za-z0-9_]+)\b/g;
+
+  function setRichStateText(el, text) {
+    if (!el) return;
+    const frag = document.createDocumentFragment();
+    let lastIdx = 0;
+    STATE_TOKEN_RE.lastIndex = 0;
+    let match;
+    while ((match = STATE_TOKEN_RE.exec(text)) !== null) {
+      if (match.index > lastIdx) {
+        frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+      }
+      frag.appendChild(document.createTextNode('q'));
+      const sub = document.createElement('sub');
+      sub.textContent = getStateSub(match[1]);
+      frag.appendChild(sub);
+      lastIdx = STATE_TOKEN_RE.lastIndex;
+    }
+    if (lastIdx < text.length) {
+      frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+    }
+    el.replaceChildren(frag);
+  }
+
   function delta(currentState, ch) {
     const spec = STATE_SPECS[currentState];
 
@@ -829,7 +858,7 @@
     });
   }
 
-  function buildDiagram() {
+  function buildDiagram(onInspectState) {
     const edgesLayer = document.getElementById('svg-edges-layer');
     const nodesLayer = document.getElementById('svg-nodes-layer');
 
@@ -1015,18 +1044,21 @@
 
       const label = svgEl('text', {
         x: pos.x,
-        y: pos.y + 3.5,
+        y: pos.y + 2.4,
         class: 'state-label',
         'text-anchor': 'middle'
       });
-      label.textContent = stateId;
+      label.appendChild(document.createTextNode('q'));
+      const subSpan = svgEl('tspan', { class: 'state-label-sub', dy: '3' });
+      subSpan.textContent = getStateSub(stateId);
+      label.appendChild(subSpan);
       g.appendChild(label);
 
-      g.addEventListener('click', () => inspectState(stateId));
+      g.addEventListener('click', () => onInspectState(stateId));
       g.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          inspectState(stateId);
+          onInspectState(stateId);
         }
       });
 
@@ -1290,7 +1322,7 @@
   function inspectState(stateId) {
     const spec = STATE_SPECS[stateId];
     if (dom.diagramHint) {
-      dom.diagramHint.textContent = `${stateId} (expects ${spec.expectLabel}): ${spec.role}`;
+      setRichStateText(dom.diagramHint, `${stateId} (expects ${spec.expectLabel}): ${spec.role}`);
     }
   }
 
@@ -1313,19 +1345,19 @@
   function renderHeaderAndControls() {
     dom.inputLenMeta.textContent = `${sim.inputStr.length} character${sim.inputStr.length === 1 ? '' : 's'}`;
     dom.verdictBanner.setAttribute('data-status', sim.verdictStatus);
-    dom.verdictLabel.textContent = sim.verdictLabel;
-    dom.verdictReason.textContent = sim.verdictReason;
+    setRichStateText(dom.verdictLabel, sim.verdictLabel);
+    setRichStateText(dom.verdictReason, sim.verdictReason);
 
     if (dom.zoomVerdictBox && dom.zoomVerdictLabel && dom.zoomVerdictReason) {
       dom.zoomVerdictBox.setAttribute('data-status', sim.verdictStatus);
-      dom.zoomVerdictLabel.textContent = sim.verdictLabel;
-      dom.zoomVerdictReason.textContent = sim.verdictReason;
+      setRichStateText(dom.zoomVerdictLabel, sim.verdictLabel);
+      setRichStateText(dom.zoomVerdictReason, sim.verdictReason);
     }
 
     const headText = sim.cursor < sim.inputStr.length
       ? `Head: index ${sim.cursor} · ${sim.currentState}`
       : `Head: EOF (${sim.inputStr.length}/${sim.inputStr.length}) · ${sim.currentState}`;
-    dom.cursorMeta.textContent = headText;
+    setRichStateText(dom.cursorMeta, headText);
 
     if (dom.btnBack) {
       dom.btnBack.disabled = sim.steps.length === 0 && !sim.isFinished;
@@ -1333,7 +1365,7 @@
     dom.btnStep.disabled = sim.isFinished;
 
     const spec = STATE_SPECS[sim.currentState];
-    dom.diagramActiveState.textContent = sim.currentState;
+    setRichStateText(dom.diagramActiveState, sim.currentState);
     dom.diagramExpectedInput.textContent = spec.expectLabel;
   }
 
@@ -1445,18 +1477,18 @@
       const tdFrom = document.createElement('td');
       const fromPill = document.createElement('span');
       fromPill.className = statePillClass(step.fromState);
-      fromPill.textContent = step.fromState;
+      setRichStateText(fromPill, step.fromState);
       tdFrom.appendChild(fromPill);
 
       const tdTo = document.createElement('td');
       const toPill = document.createElement('span');
       toPill.className = statePillClass(step.toState);
-      toPill.textContent = step.toState;
+      setRichStateText(toPill, step.toState);
       tdTo.appendChild(toPill);
 
       const tdRule = document.createElement('td');
       tdRule.className = 'col-rule';
-      tdRule.textContent = step.ruleText;
+      setRichStateText(tdRule, step.ruleText);
 
       tr.append(tdStep, tdIdx, tdChar, tdFrom, tdTo, tdRule);
       frag.appendChild(tr);
@@ -1585,8 +1617,10 @@
       'marker-end': 'url(#arrow-dead)'
     }));
 
-    const badgeText = `${fromState} on '${formatCharDisplay(rejectedChar)}'`;
-    const badgeWidth = Math.max(88, badgeText.length * 7.0 + 14);
+    const fromSub = getStateSub(fromState);
+    const charDisp = formatCharDisplay(rejectedChar);
+    const badgePlainLen = 1 + fromSub.length * 0.78 + 7 + charDisp.length;
+    const badgeWidth = Math.max(82, badgePlainLen * 6.8 + 14);
     const badgeBg = svgEl('rect', {
       x: pDead.x - badgeWidth / 2,
       y: 764,
@@ -1597,11 +1631,16 @@
     });
     const badgeLabel = svgEl('text', {
       x: pDead.x,
-      y: 777,
+      y: 776.5,
       class: 'edge-label is-dead',
       'text-anchor': 'middle'
     });
-    badgeLabel.textContent = badgeText;
+    badgeLabel.appendChild(document.createTextNode('q'));
+    const bSub = svgEl('tspan', { class: 'edge-label-sub', dy: '2.3' });
+    bSub.textContent = fromSub;
+    const bRest = svgEl('tspan', { dy: '-2.3' });
+    bRest.textContent = ` on '${charDisp}'`;
+    badgeLabel.append(bSub, bRest);
 
     dom.dynamicDeadLayer.append(badgeBg, badgeLabel);
   }
@@ -1705,7 +1744,7 @@
     });
   }
 
-  buildDiagram();
+  buildDiagram(inspectState);
 
   const params = new URLSearchParams(window.location.search);
   const queryCode = params.get('code');

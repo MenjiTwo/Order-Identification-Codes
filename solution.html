@@ -42,7 +42,7 @@
           <span class="verdict-dot" aria-hidden="true"></span>
           <span class="verdict-label" id="verdict-label">Ready</span>
         </div>
-        <p class="verdict-reason" id="verdict-reason">Initialized at start state q0. Step through or validate an order code.</p>
+        <p class="verdict-reason" id="verdict-reason">Initialized at start state q<sub>0</sub>. Step through or validate an order code.</p>
       </div>
     </header>
 
@@ -118,7 +118,7 @@
             <h2 id="diagram-panel-title">State-Transition Diagram</h2>
             <div class="diagram-header-actions">
               <div class="diagram-readout">
-                <span>State: <strong id="diagram-active-state">q0</strong></span>
+                <span>State: <strong id="diagram-active-state">q<sub>0</sub></strong></span>
                 <span class="readout-sep">&middot;</span>
                 <span>Expects: <strong id="diagram-expected-input">S, F, T, W, or L</strong></span>
               </div>
@@ -200,8 +200,8 @@
             <div class="diagram-legend">
               <span class="legend-item"><span class="swatch swatch-state-active"></span>Current state</span>
               <span class="legend-item"><span class="swatch swatch-state-visited"></span>Visited</span>
-              <span class="legend-item"><span class="swatch swatch-state-accept"></span>Accepting (q_acc)</span>
-              <span class="legend-item"><span class="swatch swatch-state-dead"></span>Dead state (q_dead)</span>
+              <span class="legend-item"><span class="swatch swatch-state-accept"></span><span>Accepting (q<sub>acc</sub>)</span></span>
+              <span class="legend-item"><span class="swatch swatch-state-dead"></span><span>Dead state (q<sub>dead</sub>)</span></span>
             </div>
             <span class="diagram-hint" id="diagram-hint">Click any state node to inspect its rule</span>
           </div>
@@ -211,7 +211,7 @@
         <section class="panel panel-playback" aria-labelledby="tape-panel-title">
           <div class="panel-header">
             <h2 id="tape-panel-title">Playback &amp; Character Tape</h2>
-            <span class="panel-meta" id="cursor-meta">Head: index 0 &middot; q0</span>
+            <span class="panel-meta" id="cursor-meta">Head: index 0 &middot; q<sub>0</sub></span>
           </div>
           <div class="panel-body">
             <!-- Compact live verdict readout shown inside zoomed fullscreen sidebar -->
@@ -220,7 +220,7 @@
                 <span class="verdict-dot" aria-hidden="true"></span>
                 <span class="verdict-label" id="zoom-verdict-label">Ready</span>
               </div>
-              <p class="zoom-verdict-reason" id="zoom-verdict-reason">Initialized at start state q0.</p>
+              <p class="zoom-verdict-reason" id="zoom-verdict-reason">Initialized at start state q<sub>0</sub>.</p>
             </div>
 
             <div class="controls-bar">
@@ -291,7 +291,7 @@
           <div class="formal-item">
             <div class="formal-key">States (Q)</div>
             <div class="formal-val">
-              <code>37 states: q0..q_s4n, q_acc, q_dead</code>
+              <code>37 states: q<sub>0</sub>..q<sub>s4n</sub>, q<sub>acc</sub>, q<sub>dead</sub></code>
               <span class="formal-sub">36 leap-year &amp; calendar-branching states + 1 trap state</span>
             </div>
           </div>
@@ -305,7 +305,7 @@
           <div class="formal-item">
             <div class="formal-key">Start &amp; Accept</div>
             <div class="formal-val">
-              <code>q_start = q0</code> &middot; <code>F = { q_acc }</code>
+              <code>q<sub>start</sub> = q<sub>0</sub></code> &middot; <code>F = { q<sub>acc</sub> }</code>
               <span class="formal-sub">Accepts strictly 17-char codes matching CC-YYMMDD-KK-NNNN</span>
             </div>
           </div>
@@ -318,9 +318,9 @@
               <span><code>30d Months: 04,06,09,11 &rarr; 01..30</code></span>
               <span><code>31d Months: 01,03,05,07,08,10,12 &rarr; 01..31</code></span>
               <span><code>Category: 01..05</code></span>
-              <span><code>Sequence: 0001..9999 (q_s3z on '0' &rarr; q_dead)</code></span>
-              <span><code>&delta;(q_acc, c) = q_dead</code></span>
-              <span><code>&delta;(q_dead, c) = q_dead</code></span>
+              <span><code>Sequence: 0001..9999 (q<sub>s3z</sub> on '0' &rarr; q<sub>dead</sub>)</code></span>
+              <span><code>&delta;(q<sub>acc</sub>, c) = q<sub>dead</sub></code></span>
+              <span><code>&delta;(q<sub>dead</sub>, c) = q<sub>dead</sub></code></span>
             </div>
           </div>
         </div>
